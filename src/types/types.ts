@@ -40,3 +40,14 @@ export const SignInSchema = z.object({
       message: "Password must contain at least one special character",
     }),
 });
+
+export const StartTestSchema = z.object({
+  topic: z.enum(["QUANTITATIVE", "LOGICAL", "VERBAL", "MIXED"]),
+  difficulty: z.enum(["EASY", "MEDIUM", "HARD", "MIXED"]),
+  count: z.number().int().min(1).max(50).optional,
+});
+
+export const AnswerSchema = z.object({
+  questionId: z.number().int(),
+  userAnswer: z.string(),
+});

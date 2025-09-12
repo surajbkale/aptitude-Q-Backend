@@ -6,7 +6,9 @@ import cors from "cors";
 import rateLimit from "express-rate-limit";
 import { PORT } from "./config";
 import authRoutes from "./routes/auth.route";
+import testsRoutes from "./routes/tests.route";
 import { authMiddleware } from "./middlewares/auth.middleware";
+import { errorHandler } from "./middlewares/error.middleware";
 
 const app = express();
 app.use(helmet());
@@ -21,5 +23,11 @@ app.get("/health-check", authMiddleware, (req, res) => {
 });
 
 app.use("/api/v1", authRoutes);
+app.use("/api/v1", testsRoutes);
 
-app.listen(5000);
+// central error handler
+app.use(errorHandler);
+
+app.listen(PORT, () => {
+  console.log(`app is listening on ${PORT}`);
+});
